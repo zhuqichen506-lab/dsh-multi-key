@@ -1,0 +1,46 @@
+# Dependencies and test artifacts
+node_modules/
+.ui-test-deps/
+__pycache__/
+*.pyc
+.pytest_cache/
+playwright-report/
+test-results/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+
+# Credentials and runtime data: never publish, even when encrypted
+.env
+.env.*
+.credentials.yaml
+.credentials.yml
+credentials.json
+secrets.json
+seal.key
+state.json
+.dsh/
+profiles/
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.sqlite*
+*.log
+*.bak
+*.backup
+*.zip
+*.7z
+*.asar
+
+# Local editor / OS data
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.npmrc
+.pypirc

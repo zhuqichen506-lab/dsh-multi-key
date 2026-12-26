@@ -1,0 +1,44 @@
+# dsh-multi-key bundle layer.
+#
+# Inserts one Host row. That single row is also the Client half's owner: the
+# client module system attaches a package's browser half to the row whose
+# specifier is the bare package name, so `dsh.client` in package.json binds to
+# this row without further wiring.
+#
+# The row's `config` is the *default* pool configuration written by this layer.
+# Anything the user later changes through the plugin's own Settings page is
+# persisted by the harness into the profile's `cordis.patch.yml`, which is a
+# higher-priority layer than this one — so a bundle upgrade never clobbers user
+# data, and this block never needs to restate it.
+- insert:
+    - id: dsh-multi-key
+      name: 'dsh-multi-key'
+      config:
+        # Runtime knobs live here so a user can always edit them in
+        # cordis.patch.yml even if the plugin's own UI is unavailable.
+        # Key pools themselves are created through the UI.
+        pools: {}
+        fallbackModel:
+          enabled: false
+          provider: ''
+          model: ''
+        retry:
+          cooldownMs: 60000
+          cooldownMaxMs: 600000
+          quotaCooldownMs: 1800000
+          cooldownDailyAt: ''
+          quotaDailyAt: ''
+          requeueAfterCooldown: true
+          modelBound: false
+          maxSwitchesPerStep: 0
+          switchEveryCalls: 0
+        probe:
+          timeoutMs: 60000
+          concurrency: 1
+          intervalMs: 3000
+          method: chat
+          maxTokens: 16
+        security:
+          revealEnabled: false
+          tailChars: 6
+          requireLocalOrigin: true

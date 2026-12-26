@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Multi-key pools",
+    "description": "Pool several API keys for one provider with automatic failover, per-key concurrency caps, selectable multi-key parallel scheduling, probe models, model-specific key health, secure storage, and a final fallback model."
+  }
+}
