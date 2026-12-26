@@ -112,7 +112,7 @@ const routes = createRoutes({ namespace: 'dsh-multi-key', runtime, store, secret
 });
 const html = `<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Multi-key UI validation</title><style>
-/* Exact @deepseek-ai/dsh-client-ui-theme@0.4.0-alpha.2 alias, elevation and
+/* Exact @deepseek-ai/dsh-client-ui-theme@0.4.0-rc.1 alias, elevation and
    corner-shape tokens. Light keeps bg-layer-1 and bg-layer-2 both #fff — a
    fixture with invented grey layers hid every place the plugin paints with
    layer-2, so the tokens here are the host's, not a prettier approximation. */
