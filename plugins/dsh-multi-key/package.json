@@ -1,6 +1,6 @@
 {
   "name": "dsh-multi-key",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "private": true,
   "description": "DeepSeek Harness 多密钥管理：为同一供应商配置多把 API 密钥，支持自动故障切换、并发调度、独立编辑、优先级与轮换、连接测试、安全存储和兜底模型。",
   "keywords": [
@@ -35,8 +35,8 @@
     "README.md"
   ],
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.3.0",
-    "@deepseek-ai/schemastery": "~3.21.0",
+    "@deepseek-ai/cordis": "^4.3.1-alpha.1",
+    "@deepseek-ai/schemastery": "~3.21.1-alpha.1",
     "react": "^19.3.1"
   },
   "peerDependenciesMeta": {
@@ -45,7 +45,7 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/schemastery": "~3.21.0"
+    "@deepseek-ai/schemastery": "~3.21.1-alpha.1"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -66,6 +66,6 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": "^0.4.0-rc.1"
+    "dsh": "^0.4.1-alpha.1"
   }
 }
