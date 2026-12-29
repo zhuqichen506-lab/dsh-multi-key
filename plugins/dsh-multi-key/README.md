@@ -6,8 +6,15 @@
 
 ## 安装与更新
 
-将仓库中的 `plugins/dsh-multi-key/` 作为 DSH 插件 bundle 安装目录，通过宿主插件管理器安装并启用。
-不要将仓库根目录当作 bundle。更新后完全退出并重启 DSH，再刷新界面，以加载宿主端与客户端模块。
+- **插件市场安装（推荐）**：在 DSH 内的 `dsh-market` 搜索 `dsh-multi-key` 一键安装与更新；也可在桌面端或 `dsh web` 打开 **插件 → 添加插件**，输入 `dsh-multi-key` 安装并启用。
+- **命令行安装（`dsh web`）**：
+  ```sh
+  dsh plugin --profile web add dsh-multi-key
+  ```
+  如刚发布新版本不满 24 小时并遇到 pnpm 发布等待期，可显式指定版本号安装：`dsh plugin --profile web add dsh-multi-key@0.4.4`。
+- **本地源码安装（开发调试）**：将仓库中的 `plugins/dsh-multi-key/` 作为 DSH 插件 bundle 安装目录，通过宿主插件管理器安装并启用；不要将仓库根目录当作 bundle。
+
+更新后如宿主提示需要重启，请完全退出并重启 DSH，再刷新界面以加载最新版宿主端与客户端模块。
 
 在 **设置 → 多密钥管理** 或插件详情页打开管理界面；会话头部的状态按钮可查看速览并打开设置。
 

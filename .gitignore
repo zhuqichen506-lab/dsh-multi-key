@@ -8,6 +8,10 @@ playwright-report/
 test-results/
 screenshots/
 *.png
+!plugins/dsh-multi-key/assets/icon-256.png
+!plugins/dsh-multi-key/assets/screenshot-1-keys-light.png
+!plugins/dsh-multi-key/assets/screenshot-2-policy-dark.png
+!plugins/dsh-multi-key/assets/screenshot-3-report-light.png
 *.jpg
 *.jpeg
 *.webp
