@@ -357,28 +357,30 @@ export function apply(ctx, config = {}) {
   // a bound function rather than wrapping the existing value, so the restore is
   // exact.
 
-  ctx.inject(['credentials'], (credentialCtx) => credentialCtx.effect(() => {
-    const credentials = credentialCtx.credentials ?? credentialCtx.get('credentials');
-    if (!credentials || typeof credentials.resolve !== 'function') {
-      logger.debug?.('[dsh-multi-key] no credentials service; keys will use the sealed-file backend');
-      return () => {};
-    }
-    const original = credentials.resolve;
-    const resolver = (ref) => dispatcher.resolver(ref, original.bind(credentials));
-    resolver.__dshMultiKeyOriginal = original;
-    try {
-      credentials.resolve = resolver;
-    } catch (error) {
-      logger.warn?.(`[dsh-multi-key] could not patch credentials.resolve: ${error instanceof Error ? error.message : String(error)}`);
-      return () => {};
-    }
-    return () => {
-      const current = credentials.resolve;
-      // Cordis wraps service methods in a traceable proxy, so identity must
-      // compare the marker too (the wrapper is not returned by reference).
-      if (current === resolver || current?.__dshMultiKeyOriginal === original) credentials.resolve = original;
-    };
-  }, 'dsh-multi-key: patch credentials.resolve'));
+  ctx.inject(['credentials'], (credentialCtx) => {
+    credentialCtx.effect(() => {
+      const credentials = credentialCtx.credentials ?? credentialCtx.get('credentials');
+      if (!credentials || typeof credentials.resolve !== 'function') {
+        logger.debug?.('[dsh-multi-key] no credentials service; keys will use the sealed-file backend');
+        return () => {};
+      }
+      const original = credentials.resolve;
+      const resolver = (ref) => dispatcher.resolver(ref, original.bind(credentials));
+      resolver.__dshMultiKeyOriginal = original;
+      try {
+        credentials.resolve = resolver;
+      } catch (error) {
+        logger.warn?.(`[dsh-multi-key] could not patch credentials.resolve: ${error instanceof Error ? error.message : String(error)}`);
+        return () => {};
+      }
+      return () => {
+        const current = credentials.resolve;
+        // Cordis wraps service methods in a traceable proxy, so identity must
+        // compare the marker too (the wrapper is not returned by reference).
+        if (current === resolver || current?.__dshMultiKeyOriginal === original) credentials.resolve = original;
+      };
+    }, 'dsh-multi-key: patch credentials.resolve');
+  });
 
   // ------------------------------------------------- patch llm.prepareCall
   //

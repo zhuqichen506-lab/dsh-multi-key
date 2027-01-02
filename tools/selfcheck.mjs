@@ -683,7 +683,7 @@ await checkAsync('the bundle manifest follows the plugin spec of the current hos
       `the exported ${entry} must exist`);
   }
   assert.equal(typeof manifest.engines.dsh, 'string', 'engines.dsh sits beside engines.node, not inside dsh');
-  assert.equal(manifest.engines.dsh, '^0.4.1-alpha.1', 'engines.dsh must accept the verified 0.4.1-alpha.1 host');
+  assert.equal(manifest.engines.dsh, '^0.4.1-alpha.2', 'engines.dsh must accept the verified 0.4.1-alpha.2 host');
   assert.match(manifest.peerDependencies['@deepseek-ai/cordis'], /4\.3\.1/, 'cordis peer must target the host Cordis 4.3.1 line');
   assert.match(manifest.peerDependencies['@deepseek-ai/schemastery'], /3\.21\.1/, 'schemastery peer must target the host schemastery 3.21.1 line');
   assert.match(manifest.peerDependencies.react, /19\.3/, 'react peer must include the host React 19 runtime');
